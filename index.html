@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Buzz - Your Trusted Compliance Partner</title>
+    <link rel="icon" type="image/png" href="CS Buzz Logo.png">
+    <link rel="shortcut icon" type="image/png" href="CS Buzz Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between; /* keeps logo left, nav right */
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0; /* prevent shrinking */
+            margin-left: -20px; /* Move to extreme left */
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            margin-right: -20px; /* Move to extreme right */
+        }
+
+        nav ul {
+           display: flex;
+    list-style: none;
+    gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="50" r="0.5" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #3498db;
+        }
+
+        .service-card:nth-child(2) { border-top-color: #e74c3c; }
+        .service-card:nth-child(3) { border-top-color: #27ae60; }
+        .service-card:nth-child(4) { border-top-color: #f39c12; }
+        .service-card:nth-child(5) { border-top-color: #9b59b6; }
+        .service-card:nth-child(6) { border-top-color: #1abc9c; }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: #3498db;
+        }
+
+        .service-card:nth-child(2) .service-icon { color: #e74c3c; }
+        .service-card:nth-child(3) .service-icon { color: #27ae60; }
+        .service-card:nth-child(4) .service-icon { color: #f39c12; }
+        .service-card:nth-child(5) .service-icon { color: #9b59b6; }
+        .service-card:nth-child(6) .service-icon { color: #1abc9c; }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 5px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-list i {
+            color: #27ae60;
+            font-size: 0.8rem;
+        }
+
+        /* Differentiators Section */
+        .differentiators {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .diff-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .diff-icon {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin-bottom: 25px;
+        }
+
+        .diff-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .diff-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            font-size: 4rem;
+            color: #3498db;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-info h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #2c3e50;
+            color: white;
+        }
+
+        .contact-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            color: #3498db;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #3498db;
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #3498db;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2c3e50;
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="CS Buzz Logo.png" alt="Compliance Buzz Logo">
+                    <div class="logo-text">
+                        <h1>Compliance Buzz</h1>
+                        <p>Your Trusted Compliance Partner</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Go-To Space for Everything Compliance, Simplified</h1>
+                <p>Full-stack compliance and legal services by experienced Company Secretaries (CS) and Chartered Accountants (CA)</p>
+                <a href="#contact" class="cta-button">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>Who We Are</h2>
+                <p>Compliance Buzz is a full-stack compliance and legal service platform driven by experienced Company Secretaries (CS) and Chartered Accountants (CA).</p>
+                <p>We aim to bridge the gap between legal complexities and business aspirations, offering tailored solutions for startups, SMEs, corporates, and professionals. From complex regulations to detailed advisories, we simplify compliance so you can focus on growth.</p>
+                <p><strong>Our Mission:</strong> To simplify compliance and empower new-age businesses, startups, and traditional enterprises with efficient, reliable, and cost-effective legal solutions, all under one roof.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>End-to-End Services</h2>
+                <p>Single point of contact for all your compliance needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>SEBI & Securities Law</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> RA / IA / PMS / FPI Registration</li>
+                        <li><i class="fas fa-check"></i> Annual Compliance Audit</li>
+                        <li><i class="fas fa-check"></i> SEBI Listing Compliances</li>
+                        <li><i class="fas fa-check"></i> Stock Exchange Filings</li>
+                        <li><i class="fas fa-check"></i> SCORES, SMART ODR Support</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Business Registration</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Company & LLP Incorporation</li>
+                        <li><i class="fas fa-check"></i> Startup Registration</li>
+                        <li><i class="fas fa-check"></i> Trust / NGO / Section 8</li>
+                        <li><i class="fas fa-check"></i> Partnership Firms</li>
+                        <li><i class="fas fa-check"></i> Cooperative Society</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>RBI & FEMA Compliance</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> FDI, ODI, and ECB</li>
+                        <li><i class="fas fa-check"></i> FLA & APR Returns</li>
+                        <li><i class="fas fa-check"></i> FEMA Compounding</li>
+                        <li><i class="fas fa-check"></i> Liaison Office Setup</li>
+                        <li><i class="fas fa-check"></i> Project Office Registration</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>MCA & ROC Compliances</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Corporate Law Consultancy</li>
+                        <li><i class="fas fa-check"></i> ROC Filings</li>
+                        <li><i class="fas fa-check"></i> Board & General Meetings</li>
+                        <li><i class="fas fa-check"></i> Merger & Restructuring</li>
+                        <li><i class="fas fa-check"></i> MOA & AOA Amendments</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Payroll & HR Advisory</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> End-to-end Payroll Processing</li>
+                        <li><i class="fas fa-check"></i> EPF & ESI Compliances</li>
+                        <li><i class="fas fa-check"></i> HR Policy Design</li>
+                        <li><i class="fas fa-check"></i> POSH Policy Implementation</li>
+                        <li><i class="fas fa-check"></i> Professional Tax</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Tax & Financial Services</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> GST Registration & Filings</li>
+                        <li><i class="fas fa-check"></i> Income Tax Returns</li>
+                        <li><i class="fas fa-check"></i> Financial Advisory</li>
+                        <li><i class="fas fa-check"></i> Valuation Services</li>
+                        <li><i class="fas fa-check"></i> Project Feasibility Reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Differentiators -->
+    <section class="differentiators">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Compliance Buzz</h2>
+                <p>What sets us apart in the compliance landscape</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="diff-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>One-Stop Solution</h3>
+                    <p>Full-service firm providing company secretarial, chartered accountancy, and legal services under one roof.</p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="diff-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Tech-Enabled Solutions</h3>
+                    <p>Modern, digital-first solutions for startups and corporates, blending compliance expertise with efficiency.</p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="diff-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Single Point Contact</h3>
+                    <p>End-to-end compliance management across multiple domains with dedicated relationship management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p>What our clients say about working with us</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Compliance Buzz made SEBI registration seamless for our Research Analyst firm. Their deep subject knowledge and proactive approach set them apart.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Mr. Sandeep Nanda</h4>
+                            <p>SEBI Registered RA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        As a fast scaling startup, compliance was always our weakest link. The entire team turned that into our biggest strength by setting up all legal structures, drafting policies, and managing filings.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Ms. Nandani</h4>
+                            <p>Compliance Officer, SEBI Registered RIA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        I'm happy to recommend Compliance Buzz. They have been more like a true partner than just consultants. With their support, we have grown steadily.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Mr. Ramesh Tomer</h4>
+                            <p>Founder, Deva Capital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Get In Touch</h2>
+                <p style="color: #ecf0f1;">Ready to simplify your compliance? Contact us today</p>
+            </div>
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            <a href="mailto:info.compliancebuzz@gmail.com">info.compliancebuzz@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+919015933164">+91 90159 33164</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Head Office - Delhi:</strong><br>
+                            318, Mandawali, East Delhi, Delhi 110092
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <strong>Branch - Ludhiana:</strong><br>
+                            20, Azad Market Near Venture Tower<br>Chandigarh Road, Ludhiana, Punjab 141010
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <strong>Branch - Kolkata:</strong><br>
+                            4C, 25/1A, Syndicon Residency<br>Kolkata 700047
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Compliance Buzz</h4>
+                    <p>Your trusted compliance partner with professional expertise.</p>
+                    <div class="social-links">
+                        <a href="mailto:info.compliancebuzz@gmail.com" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/compliance-buzz/" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/compliance_buzz?igsh=d2YxOW1rcjF1a3V6" target="_blank" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="tel:+919015933164" class="social-link" title="Call">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#services">SEBI & Securities Law Advisory</a></li>
+                        <li><a href="#services">Business Registration</a></li>
+                        <li><a href="#services">RBI & FEMA Compliance</a></li>
+                        <li><a href="#services">Registrations/ Licenses</a></li>
+                        <li><a href="#services">GST & Income Tax</a></li>
+                        <li><a href="#services">HR Advisory</a></li>
+                        <li><a href="#services">MCA & ROC Compliances</a></li>
+                        <li><a href="#services">Demat Services</a></li>
+                        <li><a href="#services">Payroll and Labour compliance</a></li>
+                        <li><a href="#services">Financial Advisory Services</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Office Locations</h4>
+                    <p><strong>Delhi (Head Office)</strong><br>
+                    318, Mandawali, East Delhi<br>
+                    Delhi 110092</p>
+                    
+                    <p><strong>Ludhiana Branch</strong><br>
+                    20, Azad Market, Chandigarh Road<br>
+                    Ludhiana, Punjab 141010</p>
+                    
+                    <p><strong>Kolkata Branch</strong><br>
+                    4C, 25/1A, Syndicon Residency<br>
+                    Kolkata 700047</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Compliance Buzz. All rights reserved. | A new age venture for modern businesses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#home" class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Header Background Change on Scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.pageYOffset > 100) {
+                header.style.background = 'rgba(44, 62, 80, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.service-card, .diff-card, .testimonial-card');
+            
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        // Add floating animation to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add particles effect on hero section
+        function createParticles() {
+            const hero = document.querySelector('.hero');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 2px;
+                    height: 2px;
+                    background: rgba(255,255,255,0.1);
+                    border-radius: 50%;
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    animation: float ${5 + Math.random() * 5}s linear infinite;
+                    animation-delay: ${Math.random() * 5}s;
+                `;
+                hero.appendChild(particle);
+            }
+        }
+
+        // Initialize particles
+        document.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+</body>
+</html>
