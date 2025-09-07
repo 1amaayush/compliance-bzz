@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Compliance Buzz</title>
+    <link rel="icon" type="image/png" href="CS Buzz Logo.png">
+    <link rel="shortcut icon" type="image/png" href="CS Buzz Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: black;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+            margin-left: -20px;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            margin-right: -20px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #3498db;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: black;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* About Content */
+        .about-content-section {
+            padding: 100px 0;
+        }
+
+        .about-card {
+            background: rgba(52, 152, 219, 0.05);
+            border-left: 5px solid #3498db;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .about-card h2 {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .about-card p {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .about-card p strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .mission-card {
+            background: rgba(231, 76, 60, 0.05);
+            border-left: 5px solid #e74c3c;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .mission-card h3 {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.8rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .experience-card {
+            background: rgba(39, 174, 96, 0.05);
+            border-left: 5px solid #27ae60;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .experience-card h3 {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.8rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .experience-card p {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Sister Firms Section */
+        .sister-firms {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .firms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .firm-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .firm-card:nth-child(2) {
+            border-top-color: #e74c3c;
+        }
+
+        .firm-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .firm-card h3 {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .firm-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .firm-card .established {
+            color: #3498db;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #3498db;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2c3e50;
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-card, .mission-card, .experience-card {
+                padding: 30px;
+            }
+
+            .firms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="CS Buzz Logo.png" alt="Compliance Buzz Logo">
+                    <div class="logo-text">
+                        <h1>Compliance Buzz</h1>
+                        <p>Your Trusted Compliance Partner</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html" class="active">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#contact-form">Contact</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>About Compliance Buzz</h1>
+            <p>Bridging the gap between legal complexities and business aspirations</p>
+        </div>
+    </section>
+
+    <!-- About Content Section -->
+    <section class="about-content-section">
+        <div class="container">
+            <div class="about-card">
+                <h2>Who are we?</h2>
+                <p>Compliance Buzz is a full stack compliance and legal service platform driven by experienced Company Secretaries (CS) and Chartered Accountants (CA). We aim to bridge the gap between legal complexities and business aspirations, offering tailored solutions for startups, SMEs, Corporates, and Professionals. From complex regulations to detailed advisories, we simplify compliance so you can focus on growth. A new age venture for modern businesses, delivering innovative, digital first compliance solutions while being rooted in professional ethics and decades of experience.</p>
+                
+                <div class="mission-card">
+                    <h3>Our Mission</h3>
+                    <p>To simplify compliance and empower new-age businesses, startups, and traditional enterprises with efficient, reliable, and cost effective legal solutions, all under one roof, guided by qualified CS and CA professionals.</p>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Our Heritage</h3>
+                    <p>Compliance Buzz is strengthened by its sister concern firms, carrying over 50+ years of experience in the profession: A. Mukhopadhyay & Co., Chartered Accountants (established 1950) and N. Choudhuri & Co., Company Secretaries (established 2014).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sister Firms Section -->
+    <section class="sister-firms">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Sister Concern Firms</h2>
+                <p>Building on decades of professional expertise</p>
+            </div>
+            <div class="firms-grid">
+                <div class="firm-card">
+                    <h3>A. Mukhopadhyay & Co.</h3>
+                    <p>Chartered Accountants</p>
+                    <p>A legacy firm with extensive experience in accounting, taxation, and financial advisory services.</p>
+                    <div class="established">Established: 1950</div>
+                </div>
+
+                <div class="firm-card">
+                    <h3>N. Choudhuri & Co.</h3>
+                    <p>Company Secretaries</p>
+                    <p>Specializing in corporate law, compliance management, and secretarial services for modern businesses.</p>
+                    <div class="established">Established: 2014</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Let us help you navigate the complex world of compliance with confidence</p>
+            <a href="index.html#contact-form" class="cta-button">Contact Us Today</a>
+            <button class="cta-button" onclick="downloadProfile()">Download Profile</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Compliance Buzz</h4>
+                    <p>Your trusted compliance partner with professional expertise.</p>
+                    <div class="social-links">
+                        <a href="mailto:info.compliancebuzz@gmail.com" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/compliance-buzz/" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/compliance_buzz?igsh=d2YxOW1rcjF1a3V6" target="_blank" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="tel:+919015933164" class="social-link" title="Call">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="index.html#services">SEBI & Securities Law Advisory</a></li>
+                        <li><a href="index.html#services">Business Registration</a></li>
+                        <li><a href="index.html#services">RBI & FEMA Compliance</a></li>
+                        <li><a href="index.html#services">Registrations/ Licenses</a></li>
+                        <li><a href="index.html#services">GST & Income Tax</a></li>
+                        <li><a href="index.html#services">HR Advisory</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#contact-form">Contact Form</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Office Locations</h4>
+                    <p><strong>Delhi (Head Office)</strong><br>
+                    318, Mandawali, East Delhi<br>
+                    Delhi 110092</p>
+                    
+                    <p><strong>Ludhiana Branch</strong><br>
+                    20, Azad Market, Chandigarh Road<br>
+                    Ludhiana, Punjab 141010</p>
+                    
+                    <p><strong>Kolkata Branch</strong><br>
+                    4C, 25/1A, Syndicon Residency<br>
+                    Kolkata 700047</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Compliance Buzz. All rights reserved. | A new age venture for modern businesses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#" class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    mobileToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+    });
+
+    // Scroll to Top Button
+    const scrollToTop = document.getElementById('scrollToTop');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollToTop.classList.add('visible');
+        } else {
+            scrollToTop.classList.remove('visible');
+        }
+    });
+
+    scrollToTop.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Profile Download Function
+    function downloadProfile() {
+        const link = document.createElement('a');
+        link.href = 'CB - Profile 2025.pdf';
+        link.download = 'Compliance Buzz - Company Profile 2025.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    </script>
+
+</body>
+</html>

@@ -28,8 +28,8 @@
 
         /* Header */
         header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            color: white;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: black;
             padding: 1rem 0;
             position: fixed;
             width: 100%;
@@ -54,7 +54,7 @@
         }
 
         .logo img {
-            height: 50px;
+            height: 100px;
             width: auto;
         }
 
@@ -80,7 +80,7 @@
         }
 
         nav a {
-            color: white;
+            color: black;
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
@@ -149,6 +149,8 @@
             font-size: 1.1rem;
             transition: all 0.3s ease;
             animation: fadeInUp 1s ease-out 0.6s both;
+            cursor: pointer;
+            border: none;
         }
 
         .cta-button:hover {
@@ -318,24 +320,141 @@
             line-height: 1.7;
         }
 
-        /* Testimonials Section */
-        .testimonials {
+        /* Contact Form Section */
+        .contact-form-section {
             padding: 100px 0;
             background: white;
         }
 
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group label.required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .testimonials-container {
+            position: relative;
+            overflow: hidden;
+            padding: 0 60px; /* Space for navigation arrows */
+        }
+
+        .testimonials-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 30px;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #3498db #e1e8ed;
+        }
+
+        .testimonials-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .testimonials-scroll::-webkit-scrollbar-track {
+            background: #e1e8ed;
+            border-radius: 10px;
+        }
+
+        .testimonials-scroll::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 10px;
+        }
+
+        .testimonials-scroll::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
         }
 
         .testimonial-card {
-            background: #f8f9fa;
+            background: white;
             padding: 40px 30px;
             border-radius: 15px;
             position: relative;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            min-width: 450px;
+            max-width: 450px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         .testimonial-card::before {
@@ -353,6 +472,7 @@
             margin-bottom: 25px;
             color: #555;
             line-height: 1.7;
+            font-size: 1rem;
         }
 
         .testimonial-author {
@@ -364,11 +484,73 @@
         .author-info h4 {
             color: #2c3e50;
             margin-bottom: 5px;
+            font-size: 1.1rem;
         }
 
         .author-info p {
             color: #666;
             font-size: 0.9rem;
+        }
+
+        /* Navigation arrows */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3498db;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-arrow:hover {
+            background: #2980b9;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.prev {
+            left: 10px;
+        }
+
+        .nav-arrow.next {
+            right: 10px;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Dots indicator */
+        .dots-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: #3498db;
         }
 
         /* Contact Section */
@@ -530,6 +712,36 @@
             .services-grid {
                 grid-template-columns: 1fr;
             }
+
+            .contact-form {
+                padding: 30px;
+            }
+
+            .testimonials-container {
+                padding: 0 20px;
+            }
+
+            .testimonial-card {
+                min-width: 320px;
+                max-width: 320px;
+                padding: 30px 25px;
+            }
+
+            .nav-arrow {
+                display: none; /* Hide arrows on mobile, use swipe */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+                padding: 25px 20px;
+            }
+
+            .testimonials-container {
+                padding: 0 10px;
+            }
         }
 
         .scroll-to-top {
@@ -577,10 +789,10 @@
                 <nav>
                     <ul id="nav-menu">
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
+                        <li><a href="about.html">About</a></li>
                         <li><a href="#services">Services</a></li>
+                        <li><a href="#contact-form">Contact</a></li>
                         <li><a href="#testimonials">Testimonials</a></li>
-                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
                 <button class="mobile-menu" id="mobile-toggle">
@@ -594,21 +806,10 @@
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Your Go-To Space for Everything Compliance, Simplified</h1>
-                <p>Full-stack compliance and legal services by experienced Company Secretaries (CS) and Chartered Accountants (CA)</p>
-                <a href="#contact" class="cta-button">Get Started Today</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <h2>Who We Are</h2>
-                <p>Compliance Buzz is a full-stack compliance and legal service platform driven by experienced Company Secretaries (CS) and Chartered Accountants (CA).</p>
-                <p>We aim to bridge the gap between legal complexities and business aspirations, offering tailored solutions for startups, SMEs, corporates, and professionals. From complex regulations to detailed advisories, we simplify compliance so you can focus on growth.</p>
-                <p><strong>Our Mission:</strong> To simplify compliance and empower new-age businesses, startups, and traditional enterprises with efficient, reliable, and cost-effective legal solutions, all under one roof.</p>
+                <h1>Where Compliance Meets Innovation</h1>
+                <p>Handholding businesses through compliance with a growth-first approach.<br>
+                Compliance Buzz is a full stack compliance and legal service platform driven by experienced Company Secretaries (CS) and Chartered Accountants (CA).</p>
+                <button class="cta-button" onclick="downloadProfile()">See Our Profile</button>
             </div>
         </div>
     </section>
@@ -625,13 +826,15 @@
                     <div class="service-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
-                    <h3>SEBI & Securities Law</h3>
+                    <h3>SEBI & Securities Law Advisory</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check"></i> RA / IA / PMS / FPI Registration</li>
+                        <li><i class="fas fa-check"></i> RA / IA / PMS / FPI Registration, Renewal & Surrender</li>
                         <li><i class="fas fa-check"></i> Annual Compliance Audit</li>
+                        <li><i class="fas fa-check"></i> Periodic & Event Based Compliances</li>
                         <li><i class="fas fa-check"></i> SEBI Listing Compliances</li>
-                        <li><i class="fas fa-check"></i> Stock Exchange Filings</li>
-                        <li><i class="fas fa-check"></i> SCORES, SMART ODR Support</li>
+                        <li><i class="fas fa-check"></i> Support in Hearings, Representations & Adjudication</li>
+                        <li><i class="fas fa-check"></i> SCORES, SMART ODR, FIU, KRA, CKYC Registration</li>
+                        <li><i class="fas fa-check"></i> Stock Exchange Filings and Liaisoning</li>
                     </ul>
                 </div>
 
@@ -641,11 +844,9 @@
                     </div>
                     <h3>Business Registration</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Company & LLP Incorporation</li>
-                        <li><i class="fas fa-check"></i> Startup Registration</li>
-                        <li><i class="fas fa-check"></i> Trust / NGO / Section 8</li>
-                        <li><i class="fas fa-check"></i> Partnership Firms</li>
-                        <li><i class="fas fa-check"></i> Cooperative Society</li>
+                        <li><i class="fas fa-check"></i> Incorporation of Companies, LLPs, and Startups</li>
+                        <li><i class="fas fa-check"></i> Trust/ NGO/ Section 8 Company</li>
+                        <li><i class="fas fa-check"></i> Partnership Firm, Cooperative Society</li>
                     </ul>
                 </div>
 
@@ -657,9 +858,56 @@
                     <ul class="service-list">
                         <li><i class="fas fa-check"></i> FDI, ODI, and ECB</li>
                         <li><i class="fas fa-check"></i> FLA & APR Returns</li>
-                        <li><i class="fas fa-check"></i> FEMA Compounding</li>
-                        <li><i class="fas fa-check"></i> Liaison Office Setup</li>
-                        <li><i class="fas fa-check"></i> Project Office Registration</li>
+                        <li><i class="fas fa-check"></i> Compounding of FEMA contraventions</li>
+                        <li><i class="fas fa-check"></i> Liaison Office, Project Office and Branch Office Registrations & Compliances</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Registrations/Licenses</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> MSME/ Udyam Shops Act, Gumasta, LWF</li>
+                        <li><i class="fas fa-check"></i> PAN/ TAN/ DSC - Indian & Foreign</li>
+                        <li><i class="fas fa-check"></i> Startup India</li>
+                        <li><i class="fas fa-check"></i> Trade License</li>
+                        <li><i class="fas fa-check"></i> FSSAI</li>
+                        <li><i class="fas fa-check"></i> Halal</li>
+                        <li><i class="fas fa-check"></i> Logistics Import Export Code (IEC)</li>
+                        <li><i class="fas fa-check"></i> Legal Entity Identifier Code (LEI)</li>
+                        <li><i class="fas fa-check"></i> ISO, ISI , BIS</li>
+                        <li><i class="fas fa-check"></i> EPF, ESI, Professional Tax</li>
+                        <li><i class="fas fa-check"></i> FCRA</li>
+                        <li><i class="fas fa-check"></i> NGO Darpan</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>GST & Income Tax</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> GST Registration & Filings</li>
+                        <li><i class="fas fa-check"></i> LUT, Amendment, Revocation</li>
+                        <li><i class="fas fa-check"></i> Income Tax Return – Individual & Corporate</li>
+                        <li><i class="fas fa-check"></i> TDS Returns & Notice Replies</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>HR Advisory</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Building HR Infrastructure</li>
+                        <li><i class="fas fa-check"></i> HR Policy & Manual Design</li>
+                        <li><i class="fas fa-check"></i> Employee on Record (EOR) Service</li>
+                        <li><i class="fas fa-check"></i> Role defining & Competency framework</li>
+                        <li><i class="fas fa-check"></i> End to end support in implementation of Prevention of Sexual Harassment of Women at Workplace (POSH) Policy</li>
                     </ul>
                 </div>
 
@@ -669,39 +917,59 @@
                     </div>
                     <h3>MCA & ROC Compliances</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check"></i> Corporate Law Consultancy</li>
-                        <li><i class="fas fa-check"></i> ROC Filings</li>
-                        <li><i class="fas fa-check"></i> Board & General Meetings</li>
-                        <li><i class="fas fa-check"></i> Merger & Restructuring</li>
-                        <li><i class="fas fa-check"></i> MOA & AOA Amendments</li>
+                        <li><i class="fas fa-check"></i> Corporate law consultancy, review of contracts and representation before authorities</li>
+                        <li><i class="fas fa-check"></i> Routine & Event Based ROC Filings</li>
+                        <li><i class="fas fa-check"></i> Board Meetings & General Meetings</li>
+                        <li><i class="fas fa-check"></i> Directors' & Auditors' Compliance</li>
+                        <li><i class="fas fa-check"></i> Merger, Amalgamation, Restructuring</li>
+                        <li><i class="fas fa-check"></i> Name & Registered Office Change</li>
+                        <li><i class="fas fa-check"></i> MOA & AOA Amendment</li>
+                        <li><i class="fas fa-check"></i> Winding Up</li>
+                        <li><i class="fas fa-check"></i> Compounding & Adjudication</li>
+                        <li><i class="fas fa-check"></i> All other MCA & ROC Compliances</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-users"></i>
+                        <i class="fas fa-chart-pie"></i>
                     </div>
-                    <h3>Payroll & HR Advisory</h3>
+                    <h3>Demat Services</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check"></i> End-to-end Payroll Processing</li>
-                        <li><i class="fas fa-check"></i> EPF & ESI Compliances</li>
-                        <li><i class="fas fa-check"></i> HR Policy Design</li>
-                        <li><i class="fas fa-check"></i> POSH Policy Implementation</li>
-                        <li><i class="fas fa-check"></i> Professional Tax</li>
+                        <li><i class="fas fa-check"></i> End to end compliance management for dematerialization of holdings, including:</li>
+                        <li><i class="fas fa-check"></i> Obtaining International Securities Identification Number (ISIN) from depository</li>
+                        <li><i class="fas fa-check"></i> Appointment of Registrar & Transfer Agent (RTA)</li>
+                        <li><i class="fas fa-check"></i> Opening demat accounts for shareholders, including foreign body corporates, foreign nationals and NRIs</li>
+                        <li><i class="fas fa-check"></i> Conversion of Securities into dematerialized form</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-calculator"></i>
+                        <i class="fas fa-money-check-alt"></i>
                     </div>
-                    <h3>Tax & Financial Services</h3>
+                    <h3>Payroll and Labour Compliance</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check"></i> GST Registration & Filings</li>
-                        <li><i class="fas fa-check"></i> Income Tax Returns</li>
-                        <li><i class="fas fa-check"></i> Financial Advisory</li>
-                        <li><i class="fas fa-check"></i> Valuation Services</li>
-                        <li><i class="fas fa-check"></i> Project Feasibility Reports</li>
+                        <li><i class="fas fa-check"></i> Payroll processing (including attendance management, leave management and pay slips)</li>
+                        <li><i class="fas fa-check"></i> Payroll Management System (PMS)</li>
+                        <li><i class="fas fa-check"></i> Tax efficient Salary structuring</li>
+                        <li><i class="fas fa-check"></i> Employee Provident Fund (EPF) & Employee State Insurance (ESI) Compliances</li>
+                        <li><i class="fas fa-check"></i> Professional Tax (PT) Compliances</li>
+                        <li><i class="fas fa-check"></i> Retirement benefit (Gratuity, Ex-Gratia, NPS) Set-up & Compliance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-area"></i>
+                    </div>
+                    <h3>Financial Advisory Services</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Project feasibility reports, market study & and entry strategy</li>
+                        <li><i class="fas fa-check"></i> Finance & tax structuring for India investment</li>
+                        <li><i class="fas fa-check"></i> Valuation services (per RBI guidelines and income tax rules)</li>
+                        <li><i class="fas fa-check"></i> Bank financing, debt syndication, equity fund raise, venture debt</li>
+                        <li><i class="fas fa-check"></i> Financial accounting, advisory and dispute service</li>
                     </ul>
                 </div>
             </div>
@@ -743,6 +1011,41 @@
         </div>
     </section>
 
+    <!-- Contact Form Section -->
+    <section id="contact-form" class="contact-form-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to simplify your compliance? Contact us today</p>
+            </div>
+            <div class="form-container">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="required">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="required">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <!-- Testimonials -->
     <section id="testimonials" class="testimonials">
         <div class="container">
@@ -750,42 +1053,117 @@
                 <h2>Client Testimonials</h2>
                 <p>What our clients say about working with us</p>
             </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        Compliance Buzz made SEBI registration seamless for our Research Analyst firm. Their deep subject knowledge and proactive approach set them apart.
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-info">
-                            <h4>Mr. Sandeep Nanda</h4>
-                            <p>SEBI Registered RA</p>
+            
+            <div class="testimonials-container">
+                <button class="nav-arrow prev" onclick="scrollTestimonials(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="testimonials-scroll" id="testimonialsScroll">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            Compliance Buzz made SEBI registration seamless for our Research Analyst firm. Their deep subject knowledge and proactive approach set them apart.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Sandeep Nanda</h4>
+                                <p>SEBI Registered RA</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        As a fast scaling startup, compliance was always our weakest link. The entire team turned that into our biggest strength by setting up all legal structures, drafting policies, and managing filings.
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-info">
-                            <h4>Ms. Nandani</h4>
-                            <p>Compliance Officer, SEBI Registered RIA</p>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            As a fast scaling startup, compliance was always our weakest link. The entire team turned that into our biggest strength by setting up all legal structures, drafting policies, and managing filings.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Ms. Nandani</h4>
+                                <p>Compliance Officer, SEBI Registered RIA</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        I'm happy to recommend Compliance Buzz. They have been more like a true partner than just consultants. With their support, we have grown steadily.
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            I'm happy to recommend Compliance Buzz. They have been more like a true partner than just consultants. With their support, we have grown steadily.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Ramesh Tomer</h4>
+                                <p>Founder, Deva Capital</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="testimonial-author">
-                        <div class="author-info">
-                            <h4>Mr. Ramesh Tomer</h4>
-                            <p>Founder, Deva Capital</p>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            We had initially approached Compliance Buzz only for SCORES registration and periodic reporting. But the way Mayank and his team handled everything with such professionalism and detail, we now trust them with our entire compliance work.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>CA Gokul</h4>
+                                <p>Founder, Trading Research</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            We got our company registered through Compliance Buzz, and the support we received from Mayank, Deepak, and Akshita was exceptional. They really hand held us through the process and made it so simple. Amazing team to work with!
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Anupam Gupta</h4>
+                                <p>Axis My India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            As a newly registered SEBI Research Analyst, I quickly realized how important it is to stay on top of compliances, audits, and regulatory updates. Soon after my registration, I got onboarded with CS Mayank Jha from Compliance Buzz, and the experience has been extremely smooth and reassuring. Mayank, along with his team, CS Antika Mukherjee and Deepak Singhal, has been consistently supportive, knowledgeable, and responsive. They're well-versed with SEBI circulars and quick to decode what actions are required. I've reached out to Mayank multiple times with confusions and queries, and he was always approachable and clear in their guidance. For any SEBI-registered professional looking for reliable compliance assistance, I'd definitely recommend Compliance Buzz.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Rajneesh Sharma</h4>
+                                <p>SEBI Registered RA</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            Highly professional service, time bound and methodical approach with eye for details.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Navneet Kumar Daga</h4>
+                                <p>SEBI Registered RA</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            As a Research Analyst based in India, I found the overall service quality to be excellent. The team demonstrated a strong commitment to accuracy and detail, ensuring that all my queries were addressed thoroughly. Responsiveness was particularly impressive—updates and clarifications were provided in a timely manner, which greatly supported my work efficiency. Professionalism stood out throughout the engagement. Communication was clear, respectful, and solution-oriented, reflecting a high level of industry knowledge and client focus. I especially appreciated the structured approach and transparency in handling requests. Overall, the experience was very positive, and I would confidently recommend the service for its reliability and professional standards.
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mr. Ramesh Nair</h4>
+                                <p>SEBI Registered RA</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+                
+                <button class="nav-arrow next" onclick="scrollTestimonials(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="dots-indicator" id="dotsIndicator">
+                <!-- Dots will be generated by JavaScript -->
             </div>
         </div>
     </section>
@@ -794,11 +1172,11 @@
     <section id="contact" class="contact">
         <div class="container">
             <div class="section-header">
-                <h2 style="color: white;">Get In Touch</h2>
-                <p style="color: #ecf0f1;">Ready to simplify your compliance? Contact us today</p>
+                <h2 style="color: white;">Contact Information</h2>
+                <p style="color: #ecf0f1;">Reach out to us through any of these channels</p>
             </div>
             <div class="contact-info">
-                <h3>Contact Information</h3>
+                <h3>Our Office Locations</h3>
                 <div class="contact-grid">
                     <div class="contact-item">
                         <i class="fas fa-envelope"></i>
@@ -887,10 +1265,10 @@
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
+                        <li><a href="about.html">About Us</a></li>
                         <li><a href="#services">Services</a></li>
+                        <li><a href="#contact-form">Contact Form</a></li>
                         <li><a href="#testimonials">Testimonials</a></li>
-                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -922,113 +1300,192 @@
     </a>
 
     <script>
-        // Mobile Menu Toggle
-        const mobileToggle = document.getElementById('mobile-toggle');
-        const navMenu = document.getElementById('nav-menu');
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
 
-        mobileToggle.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-        });
+    mobileToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+    });
 
-        // Smooth Scrolling for Navigation Links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-                // Close mobile menu if open
-                navMenu.classList.remove('active');
-            });
-        });
+    // Scroll to Top Button
+    const scrollToTop = document.getElementById('scrollToTop');
 
-        // Scroll to Top Button
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.classList.add('visible');
-            } else {
-                scrollToTopBtn.classList.remove('visible');
-            }
-        });
-
-        // Header Background Change on Scroll
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.pageYOffset > 100) {
-                header.style.background = 'rgba(44, 62, 80, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)';
-                header.style.backdropFilter = 'none';
-            }
-        });
-
-        // Animation on Scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements for animation
-        document.addEventListener('DOMContentLoaded', function() {
-            const animateElements = document.querySelectorAll('.service-card, .diff-card, .testimonial-card');
-            
-            animateElements.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(30px)';
-                el.style.transition = 'all 0.6s ease-out';
-                observer.observe(el);
-            });
-        });
-
-        // Add floating animation to service cards
-        document.querySelectorAll('.service-card').forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-10px) scale(1.02)';
-            });
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
-            });
-        });
-
-        // Add particles effect on hero section
-        function createParticles() {
-            const hero = document.querySelector('.hero');
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.style.cssText = `
-                    position: absolute;
-                    width: 2px;
-                    height: 2px;
-                    background: rgba(255,255,255,0.1);
-                    border-radius: 50%;
-                    top: ${Math.random() * 100}%;
-                    left: ${Math.random() * 100}%;
-                    animation: float ${5 + Math.random() * 5}s linear infinite;
-                    animation-delay: ${Math.random() * 5}s;
-                `;
-                hero.appendChild(particle);
-            }
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollToTop.classList.add('visible');
+        } else {
+            scrollToTop.classList.remove('visible');
         }
+    });
 
-        // Initialize particles
-        document.addEventListener('DOMContentLoaded', createParticles);
+    // Profile Download Function
+    function downloadProfile() {
+        // Create a link element and trigger download
+        const link = document.createElement('a');
+        link.href = 'CB - Profile 2025.pdf';
+        link.download = 'Compliance Buzz - Company Profile 2025.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Contact Form Submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const message = document.getElementById('message').value;
+        
+        // Validate required fields
+        if (!name.trim() || !message.trim()) {
+            alert('Please fill in all required fields (Name and Message).');
+            return;
+        }
+        
+        // Create WhatsApp message
+        let whatsappMessage = `*New Inquiry from Website*\n\n`;
+        whatsappMessage += `*Name:* ${name}\n`;
+        if (email) whatsappMessage += `*Email:* ${email}\n`;
+        if (phone) whatsappMessage += `*Phone:* ${phone}\n`;
+        whatsappMessage += `*Message:* ${message}`;
+        
+        // Encode the message for URL
+        const encodedMessage = encodeURIComponent(whatsappMessage);
+        
+        // WhatsApp number (remove + and any spaces/hyphens)
+        const whatsappNumber = '918506028288';
+        
+        // Create WhatsApp URL
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        
+        // Open WhatsApp in new tab
+        window.open(whatsappURL, '_blank');
+        
+        // Reset form
+        this.reset();
+        
+        // Show success message
+        alert('Thank you! Your message is being sent via WhatsApp. Please complete the send process in the WhatsApp window that just opened.');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Testimonials scrolling functionality
+    const testimonialsScroll = document.getElementById('testimonialsScroll');
+    const dotsIndicator = document.getElementById('dotsIndicator');
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    let currentIndex = 0;
+
+    // Create dots
+    function createDots() {
+        dotsIndicator.innerHTML = '';
+        testimonialCards.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => scrollToTestimonial(index));
+            dotsIndicator.appendChild(dot);
+        });
+    }
+
+    // Update active dot
+    function updateDots() {
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+
+    // Scroll to specific testimonial
+    function scrollToTestimonial(index) {
+        const cardWidth = testimonialCards[0].offsetWidth + 30; // Card width + gap
+        testimonialsScroll.scrollTo({
+            left: cardWidth * index,
+            behavior: 'smooth'
+        });
+        currentIndex = index;
+        updateDots();
+    }
+
+    // Scroll testimonials with navigation arrows
+    function scrollTestimonials(direction) {
+        const maxIndex = testimonialCards.length - 1;
+        
+        if (direction === 1 && currentIndex < maxIndex) {
+            currentIndex++;
+        } else if (direction === -1 && currentIndex > 0) {
+            currentIndex--;
+        } else if (direction === 1 && currentIndex === maxIndex) {
+            currentIndex = 0; // Loop back to start
+        } else if (direction === -1 && currentIndex === 0) {
+            currentIndex = maxIndex; // Loop to end
+        }
+        
+        scrollToTestimonial(currentIndex);
+    }
+
+    // Auto-scroll functionality
+    function autoScroll() {
+        scrollTestimonials(1);
+    }
+
+    // Initialize dots and auto-scroll
+    createDots();
+    
+    // Auto-scroll every 5 seconds
+    let autoScrollInterval = setInterval(autoScroll, 5000);
+
+    // Pause auto-scroll on hover
+    testimonialsScroll.addEventListener('mouseenter', () => {
+        clearInterval(autoScrollInterval);
+    });
+
+    testimonialsScroll.addEventListener('mouseleave', () => {
+        autoScrollInterval = setInterval(autoScroll, 5000);
+    });
+
+    // Handle manual scrolling
+    testimonialsScroll.addEventListener('scroll', () => {
+        const cardWidth = testimonialCards[0].offsetWidth + 30;
+        const scrollLeft = testimonialsScroll.scrollLeft;
+        const newIndex = Math.round(scrollLeft / cardWidth);
+        
+        if (newIndex !== currentIndex) {
+            currentIndex = newIndex;
+            updateDots();
+        }
+    });
+
+    // Touch/swipe support for mobile
+    let startX = 0;
+    let scrollLeft = 0;
+
+    testimonialsScroll.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].pageX - testimonialsScroll.offsetLeft;
+        scrollLeft = testimonialsScroll.scrollLeft;
+    });
+
+    testimonialsScroll.addEventListener('touchmove', (e) => {
+        const x = e.touches[0].pageX - testimonialsScroll.offsetLeft;
+        const walk = (x - startX) * 2;
+        testimonialsScroll.scrollLeft = scrollLeft - walk;
+    });
     </script>
+
 </body>
 </html>
